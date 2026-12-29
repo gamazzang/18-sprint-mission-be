@@ -1,0 +1,64 @@
+@baseUrl = http://localhost:3000
+
+@id = 6b33d368619abf1bfcbdcc3c
+
+### GET: 정상 조회 (200)
+GET {{baseUrl}}/products
+
+### GET: 상세 조회 (200)
+GET {{baseUrl}}/products/{{id}}
+
+### GET: 조회 (404)
+GET {{baseUrl}}/products/000000000000000000000000
+
+### GET: 조회 (400 올바르지 않은 형식)
+GET {{baseUrl}}/products/abc
+
+
+### POST: 정상 등록 (201)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+    "name": "무선 키보드",
+    "description": "거의 새것이에요. 한 달 사용했습니다.",
+    "price": 45000,
+    "tags": ["키보드", "무선"]
+}
+
+### POST: 상품설명 없이 등록 (400 필수값 입력)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+    "name": "무선 키보드",
+    "price": 45000,
+    "tags": ["키보드", "무선"]
+}
+
+### PATCH: 정상 수정 (200)
+PATCH {{baseUrl}}/products/{{id}}
+Content-Type: application/json
+
+{
+    "price": 9999
+}
+
+### PATCH: 수정 (400 올바르지 않은 형식)
+PATCH {{baseUrl}}/products/{{id}}
+Content-Type: application/json
+
+{"price": "gamazzang"}
+
+### PATCH: 수정 (400 필수값 입력)
+PATCH {{baseUrl}}/products/{{id}}
+Content-Type: application/json
+
+{"name": ""}
+
+### DELETE: 정상 삭제 (200)
+DELETE {{baseUrl}}/products/{{id}}
+
+### DELETE: 삭제 (404)
+DELETE {{baseUrl}}/products/000000000000000000000000
+
