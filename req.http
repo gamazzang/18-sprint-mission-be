@@ -11,8 +11,17 @@ GET {{baseUrl}}/products/{{id}}
 ### GET: 최신순 조회 (200)
 GET {{baseUrl}}/products?page=1&pageSize=3
 
+### 검색
+GET {{baseUrl}}/products?keyword=키보드
+
+### 검색 + 페이지네이션
+GET {{baseUrl}}/products?keyword=키보드&page=1&pageSize=1
+
+### 없는 단어
+GET {{baseUrl}}/products?keyword=없는단어
+
 ### GET: 조회 (404)
-GET {{baseUrl}}/000000000000000000000000
+GET {{baseUrl}}/products/000000000000000000000000
 
 ### GET: 조회 (400 올바르지 않은 형식)
 GET {{baseUrl}}/products/abc

@@ -19,7 +19,7 @@ const productSchema = new mongoose.Schema(
     },
     tags: [String],
   },
-  { timestamps: true },
+  { timestamps: true, toJSON: { virtuals: true } },
 );
 
 const Product = mongoose.model("Product", productSchema);

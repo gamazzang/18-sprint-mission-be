@@ -32,13 +32,24 @@ app.get("/products/:id", async (req, res) => {
 /* 조회 */
 app.get("/products", async (req, res) => {
   try {
+    /* 상품 목록 페이지네이션 */
     const page = +req.query.page || 1;
     const pageSize = +req.query.pageSize || 10;
-    const products = await Product.find()
-      .sort({ createdAt: -1 })
+    /* 상품 목록 검색 */
+    const keyword = req.query.keyword || "";
+    const filter = keyword
+      ? {
+          $or: [
+            { name: { $regex: keyword, $options: "i" } },
+            { description: { $regex: keyword, $options: "i" } },
+          ],
+        }
+      : {};
+    const products = await Product.find(filter)
+      .sort({ createdAt: -1 }) /* 최신순 정렬 */
       .skip((page - 1) * pageSize)
       .limit(pageSize);
-    const totalCount = await Product.countDocuments();
+    const totalCount = await Product.countDocuments(filter);
     res.json({ list: products, totalCount });
   } catch (error) {
     res.status(500).json({ message: "서버 오류가 발생했어요." });
