@@ -10,17 +10,6 @@ app.use(express.json());
 
 await connectDB();
 
-/* 조회 */
-app.get("/products", async (req, res) => {
-  try {
-    const products = await Product.find();
-    const totalCount = await Product.countDocuments();
-    res.json({ list: products, totalCount: totalCount });
-  } catch (error) {
-    res.status(500).json({ message: "서버 오류가 발생했어요." });
-  }
-});
-
 /* 상세 조회 */
 app.get("/products/:id", async (req, res) => {
   try {
@@ -36,6 +25,22 @@ app.get("/products/:id", async (req, res) => {
       res.status(400).json({ message: "올바르지 않은 형식이에요." });
       return;
     }
+    res.status(500).json({ message: "서버 오류가 발생했어요." });
+  }
+});
+
+/* 조회 */
+app.get("/products", async (req, res) => {
+  try {
+    const page = +req.query.page || 1;
+    const pageSize = +req.query.pageSize || 10;
+    const products = await Product.find()
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * pageSize)
+      .limit(pageSize);
+    const totalCount = await Product.countDocuments();
+    res.json({ list: products, totalCount });
+  } catch (error) {
     res.status(500).json({ message: "서버 오류가 발생했어요." });
   }
 });

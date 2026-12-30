@@ -8,8 +8,11 @@ GET {{baseUrl}}/products
 ### GET: 상세 조회 (200)
 GET {{baseUrl}}/products/{{id}}
 
+### GET: 최신순 조회 (200)
+GET {{baseUrl}}/products?page=1&pageSize=3
+
 ### GET: 조회 (404)
-GET {{baseUrl}}/products/000000000000000000000000
+GET {{baseUrl}}/000000000000000000000000
 
 ### GET: 조회 (400 올바르지 않은 형식)
 GET {{baseUrl}}/products/abc
@@ -20,10 +23,10 @@ POST {{baseUrl}}/products
 Content-Type: application/json
 
 {
-    "name": "무선 키보드",
-    "description": "거의 새것이에요. 한 달 사용했습니다.",
+    "name": "가장 최신상품!!",
+    "description": "가장 최신상품!!",
     "price": 45000,
-    "tags": ["키보드", "무선"]
+    "tags": ["가장최신순"]
 }
 
 ### POST: 상품설명 없이 등록 (400 필수값 입력)
