@@ -32,10 +32,10 @@ POST {{baseUrl}}/products
 Content-Type: application/json
 
 {
-    "name": "가장 최신상품!!",
+    "name": "gamazzang!",
     "description": "가장 최신상품!!",
-    "price": 45000,
-    "tags": ["가장최신순"]
+    "price": 15000,
+    "tags": ["최신순","의류"]
 }
 
 ### POST: 상품설명 없이 등록 (400 필수값 입력)
